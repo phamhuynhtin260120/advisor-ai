@@ -9,25 +9,13 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>vn.advisorai</groupId>
-	<artifactId>aadvisor-ai</artifactId>
+	<artifactId>advisor-ai</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name/>
-	<description/>
-	<url/>
-	<licenses>
-		<license/>
-	</licenses>
-	<developers>
-		<developer/>
-	</developers>
-	<scm>
-		<connection/>
-		<developerConnection/>
-		<tag/>
-		<url/>
-	</scm>
+	<name>advisor-ai</name>
+	<description>Tro ly tu van AI dung chung cho nhieu doanh nghiep</description>
 	<properties>
 		<java.version>25</java.version>
+		<anthropic.version>3.21.0</anthropic.version>
 	</properties>
 	<dependencies>
 		<dependency>
@@ -37,6 +25,12 @@
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-webmvc</artifactId>
+		</dependency>
+		<!-- SDK chinh thuc cua Anthropic de goi Claude -->
+		<dependency>
+			<groupId>com.anthropic</groupId>
+			<artifactId>anthropic-java</artifactId>
+			<version>${anthropic.version}</version>
 		</dependency>
 
 		<dependency>

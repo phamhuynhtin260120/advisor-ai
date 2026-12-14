@@ -1,0 +1,26 @@
+package vn.advisorai.app;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+
+import vn.advisorai.app.tenant.TenantRegistry;
+
+// Chay khong can key that: client Anthropic chi duoc tao, khong goi API.
+@SpringBootTest(properties = "advisor.anthropic.api-key=test-key")
+class AdvisorAiApplicationTests {
+
+	@Autowired
+	TenantRegistry tenants;
+
+	@Test
+	void loadsDdxTenant() {
+		var ddx = tenants.find("ddx").orElseThrow();
+		assertThat(ddx.name()).isEqualTo("DDX Express");
+		assertThat(ddx.systemPrompt()).contains("KIẾN THỨC").contains("0931 345 456");
+		assertThat(ddx.allowedOrigins()).contains("https://ddxpress.vn");
+	}
+
+}
