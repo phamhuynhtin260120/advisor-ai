@@ -74,11 +74,12 @@ public class ChatController {
 			throw new ResponseStatusException(HttpStatus.TOO_MANY_REQUESTS, "Het luot trong ngay");
 		}
 
-		SseEmitter emitter = new SseEmitter(Duration.ofSeconds(90).toMillis());
+		String ip = clientIp(http);
+		SseEmitter emitter = new SseEmitter(Duration.ofSeconds(120).toMillis());
 		executor.submit(() -> {
 			long started = System.currentTimeMillis();
 			try {
-				String stop = chat.stream(tenant, turns, text -> send(emitter, "delta", Map.of("t", text)));
+				String stop = chat.stream(tenant, turns, ip, text -> send(emitter, "delta", Map.of("t", text)));
 				// Neu Claude tu choi hoac bi cat ngang, khung chat moi khach nhan Zalo / goi dien.
 				boolean handoff = !"end_turn".equalsIgnoreCase(stop);
 				send(emitter, "done", Map.of("handoff", handoff));
@@ -149,7 +150,9 @@ public class ChatController {
 	private static String clientIp(HttpServletRequest http) {
 		String forwarded = http.getHeader("X-Forwarded-For");
 		if (forwarded != null && !forwarded.isBlank()) {
-			return forwarded.split(",")[0].strip();
+			// Cloud Run them IP that cua khach vao CUOI; cac muc dau do khach tu gui, co the gia mao.
+			String[] parts = forwarded.split(",");
+			return parts[parts.length - 1].strip();
 		}
 		return http.getRemoteAddr();
 	}

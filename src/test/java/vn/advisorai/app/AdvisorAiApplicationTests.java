@@ -29,6 +29,14 @@ class AdvisorAiApplicationTests {
 		assertThat(g.name()).isEqualTo("GoldifyTech");
 		assertThat(g.systemPrompt()).contains("KIẾN THỨC").contains("0981 507 338").doesNotContain("{phone}");
 		assertThat(g.allowedOrigins()).contains("https://goldifytech.vn");
+		assertThat(g.leadsEnabled()).isTrue();
+		assertThat(g.leadsCodePrefix()).isEqualTo("GT");
+		assertThat(g.systemPrompt()).contains("luu_phieu_yeu_cau");
+	}
+
+	@Test
+	void ddxHasNoLeadSheet() {
+		assertThat(tenants.find("ddx").orElseThrow().leadsEnabled()).isFalse();
 	}
 
 }

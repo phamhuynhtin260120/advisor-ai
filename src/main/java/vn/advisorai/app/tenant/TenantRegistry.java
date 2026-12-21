@@ -66,7 +66,8 @@ public class TenantRegistry {
 		String text = prompt.toString().replace("{phone}", phone).replace("{zalo}", zalo);
 
 		return new Tenant(id, required(p, "name"), split(p.getProperty("allowed-origins", "")),
-				p.getProperty("greeting", "Xin chào, em có thể giúp gì cho anh/chị?"), phone, zalo, text);
+				p.getProperty("greeting", "Xin chào, em có thể giúp gì cho anh/chị?"), phone, zalo, text,
+				p.getProperty("leads-sheet-id", "").strip(), p.getProperty("leads-code-prefix", id.toUpperCase()).strip());
 	}
 
 	private static String read(String pattern) throws IOException {
