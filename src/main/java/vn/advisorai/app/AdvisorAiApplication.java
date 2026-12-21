@@ -11,5 +11,4 @@ public class AdvisorAiApplication {
 	public static void main(String[] args) {
 		SpringApplication.run(AdvisorAiApplication.class, args);
 	}
-
 }

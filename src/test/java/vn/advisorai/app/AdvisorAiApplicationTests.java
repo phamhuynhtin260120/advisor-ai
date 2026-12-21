@@ -23,4 +23,12 @@ class AdvisorAiApplicationTests {
 		assertThat(ddx.allowedOrigins()).contains("https://ddxpress.vn");
 	}
 
+	@Test
+	void loadsGoldifyTechTenant() {
+		var g = tenants.find("goldifytech").orElseThrow();
+		assertThat(g.name()).isEqualTo("GoldifyTech");
+		assertThat(g.systemPrompt()).contains("KIẾN THỨC").contains("0981 507 338").doesNotContain("{phone}");
+		assertThat(g.allowedOrigins()).contains("https://goldifytech.vn");
+	}
+
 }
