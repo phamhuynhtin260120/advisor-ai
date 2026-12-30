@@ -36,6 +36,20 @@ Sửa xong thì chạy lại ứng dụng.
   (true khi nên mời khách nhắn Zalo/gọi) hoặc `error` `{message}`.
 - `GET /actuator/health`: kiểm tra dịch vụ còn chạy.
 
+## Thay khóa Claude
+
+Khóa hết hạn thì bot ngừng trả lời, còn `/actuator/health` vẫn báo bình thường. Đổi khóa bằng script, chạy trong
+Terminal trên máy đã đăng nhập `gcloud`:
+
+```bash
+PROJECT_ID=<project> scripts/doi-khoa-claude.sh kiem-tra   # chỉ đọc và hỏi thử bot
+PROJECT_ID=<project> scripts/doi-khoa-claude.sh doi        # nhập khóa mới rồi đổi
+```
+
+Lệnh `doi` thử khóa mới với Claude trước, lưu thành phiên bản mới trong Secret Manager, cho dịch vụ dùng đúng
+phiên bản đó rồi hỏi thử từng bot. Bot không trả lời thì tự quay lại khóa cũ. Chỉ tắt khóa cũ sau khi script báo xong.
+Thêm doanh nghiệp mới thì thêm vào biến `TENANTS` ở đầu script.
+
 ## Giới hạn (application.properties, `advisor.limits.*`)
 
 Tối đa 20 tin mỗi lần gửi, 1.000 ký tự mỗi tin, 10 lần/phút mỗi IP, 2.000 lần/ngày mỗi doanh nghiệp.
